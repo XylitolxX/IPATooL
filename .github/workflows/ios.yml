@@ -106,7 +106,7 @@ jobs:
       - name: Test ipatool-core against the host Unicorn-TCI engine
         run: |
           if [[ ! -s .cache/unicorn-tci-host/libunicorn.a ]]; then
-            ./scripts/build-unicorn-tci-ios.sh --host
+            bash ./scripts/build-unicorn-tci-ios.sh --host
           fi
           UNICORN_TCI_LIB_DIR="$GITHUB_WORKSPACE/.cache/unicorn-tci-host" \
             cargo test -p ipatool-core --no-default-features --features unicorn-tci --locked
@@ -114,7 +114,7 @@ jobs:
       - name: Build Unicorn-TCI, ipatool-ffi, Swift bindings, and ad-hoc signed IPA
         env:
           IPHONEOS_DEPLOYMENT_TARGET: "15.0"
-        run: ./scripts/build-ios-ipa.sh
+        run: bash ./scripts/build-ios-ipa.sh
 
       - name: Check committed Swift bindings match the FFI crate
         run: git diff --exit-code -- ios/Generated
